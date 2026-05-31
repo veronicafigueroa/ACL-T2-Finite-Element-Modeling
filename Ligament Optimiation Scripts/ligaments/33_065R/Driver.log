@@ -1,0 +1,2448 @@
+===========================================================================
+         ________    _________   _______       __     _________            
+        |        |\ |        |\ |       \\    |  |\  /         \\          
+        |    ____|| |    ____|| |    __  ||   |__|| |    ___    ||         
+        |   |\___\| |   |\___\| |   |\_| ||    \_\| |   //  \   ||         
+        |   ||__    |   ||__    |   ||_| ||   |  |\ |  ||    |  ||         
+        |       |\  |       |\  |         \\  |  || |  ||    |  ||         
+        |    ___||  |    ___||  |    ___   || |  || |  ||    |  ||         
+        |   |\__\|  |   |\__\|  |   |\__|  || |  || |  ||    |  ||         
+        |   ||      |   ||___   |   ||__|  || |  || |   \\__/   ||         
+        |   ||      |        |\ |          || |  || |           ||         
+        |___||      |________|| |_________//  |__||  \_________//          
+                                                                           
+      F I N I T E   E L E M E N T S   F O R   B I O M E C H A N I C S      
+                                                                           
+  version 4.12.0
+  FEBio is a registered trademark.                                         
+  copyright (c) 2006-2026 - All rights reserved                            
+                                                                           
+===========================================================================
+
+
+
+
+
+ FILES USED
+===========================================================================
+	Input file : Driver.feb
+	Plot file  : Driver.xplt
+	Log file   : Driver.log
+
+
+ MESH INFO
+===========================================================================
+	Number of materials ............................ : 1
+	Number of domains .............................. : 1
+	Number of nodes ................................ : 14992
+	Number of solid elements ....................... : 61655
+
+
+ MODULE
+===========================================================================
+	Module type ....................................... : solid
+
+
+ CONTROL DATA
+===========================================================================
+	analysis .......................................... : STATIC (0)
+	time_steps ........................................ : 200
+	step_size ......................................... : 0.005
+	plot_zero_state ................................... : no (0)
+	plot_range ........................................ : 0,-1
+	plot_level ........................................ : PLOT_MAJOR_ITRS (1)
+	output_level ...................................... : OUTPUT_MAJOR_ITRS (1)
+	plot_stride ....................................... : 1
+	output_stride ..................................... : 1
+	adaptor_re_solve .................................. : yes (1)
+	Auto time stepper activated ....................... : yes
+	  max_retries ..................................... : 15
+	  opt_iter ........................................ : 10
+	  dtmin ........................................... : 0.0001
+	  dtmax ........................................... : 0.05
+	  aggressiveness .................................. : 0
+	  cutback ......................................... : 0.5
+	  dtforce ......................................... : no (0)
+ SOLVER PARAMETERS
+===========================================================================
+	symmetric_stiffness ............................... : symmetric (1)
+	equation_scheme ................................... : staggered (0)
+	equation_order .................................... : default (0)
+	optimize_bw ....................................... : no (0)
+	lstol ............................................. : 0.9
+	lsmin ............................................. : 0.01
+	lsiter ............................................ : 5
+	ls_check_jacobians ................................ : no (0)
+	max_refs .......................................... : 15
+	check_zero_diagonal ............................... : no (0)
+	zero_diagonal_tol ................................. : 0
+	force_partition ................................... : 0
+	reform_each_time_step ............................. : yes (1)
+	reform_augment .................................... : no (0)
+	diverge_reform .................................... : yes (1)
+	min_residual ...................................... : 1e-20
+	max_residual ...................................... : 0
+	dtol .............................................. : 0.01
+	etol .............................................. : 0.01
+	rtol .............................................. : 0
+	rhoi .............................................. : 0
+	alpha ............................................. : 1
+	beta .............................................. : 0.25
+	gamma ............................................. : 0.5
+	logSolve .......................................... : no (0)
+	arc_length ........................................ : 0
+	arc_length_scale .................................. : 0
+
+
+
+
+
+
+ MATERIAL DATA
+===========================================================================
+  1 - ACL (type: trans iso Mooney-Rivlin)
+	density ........................................... : 1
+	k ................................................. : 146.41
+	pressure_model .................................... : default (0)
+	c1 ................................................ : 1.95
+	c2 ................................................ : 0
+	c3 ................................................ : 0.0139
+	c4 ................................................ : (not constant)
+	c5 ................................................ : 0
+	lam_max ........................................... : 1.046
+	fiber: (type: vector)
+	  vector .......................................... : -0.244402,0.69237,0.67889
+
+
+ BOUNDARY CONDITION DATA
+===========================================================================
+  1 -  Type: zero displacement
+	x_dof ............................................. : yes (1)
+	y_dof ............................................. : yes (1)
+	z_dof ............................................. : yes (1)
+---------------------------------------------------------------------------
+  2 -  Type: prescribed displacement
+	dof ............................................... : 0
+	value ............................................. : -0.701434
+	relative .......................................... : no (0)
+---------------------------------------------------------------------------
+  3 -  Type: prescribed displacement
+	dof ............................................... : 1
+	value ............................................. : 1.9871
+	relative .......................................... : no (0)
+---------------------------------------------------------------------------
+  4 -  Type: prescribed displacement
+	dof ............................................... : 2
+	value ............................................. : 1.94841
+	relative .......................................... : no (0)
+
+
+ LOAD CONTROLLER DATA
+===========================================================================
+load controller   1 - lc1 (type: loadcurve)
+	interpolate ....................................... : LINEAR (0)
+	extend ............................................ : CONSTANT (0)
+	points ............................................ : (can't display value)
+
+
+ OUTPUT DATA
+===========================================================================
+ LINEAR SOLVER DATA
+===========================================================================
+	Default linear solver ............................. : pardiso
+
+
+Data Record #1
+===========================================================================
+Step = 0
+Time = 0
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 0
+Time = 0
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 0
+Time = 0
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 0
+Time = 0
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 0
+Time = 0
+Data = ux;uy;uz
+File = displacement.txt
+
+ *************************************************************************
+ * Selecting linear solver pardiso                                       *
+ *************************************************************************
+
+===== beginning time step 1 : 0.005 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+===== reforming stiffness matrix:
+	Nr of equations ........................... : 42681
+	Nr of nonzeroes in stiffness matrix ....... : 788325
+ 1
+ Nonlinear solution status: time= 0.005
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.767685e+02    1.672145e-04    0.000000e+00 
+	   energy              7.625809e+00    2.696023e-04    7.625809e-02 
+	   displacement        1.122124e+00    1.122124e+00    1.122124e-04 
+ 2
+ Nonlinear solution status: time= 0.005
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.767685e+02    6.346305e-08    0.000000e+00 
+	   energy              7.625809e+00    4.415273e-08    7.625809e-02 
+	   displacement        1.122124e+00    1.613562e-06    1.121969e-04 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.005
+
+
+Data Record #1
+===========================================================================
+Step = 1
+Time = 0.005
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 1
+Time = 0.005
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 1
+Time = 0.005
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 1
+Time = 0.005
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 1
+Time = 0.005
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.014
+
+
+===== beginning time step 2 : 0.019 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.019
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            5.305964e+03    1.053931e-02    0.000000e+00 
+	   energy              5.979060e+01    3.079778e-03    5.979060e-01 
+	   displacement        8.795680e+00    8.795680e+00    8.795680e-04 
+ 2
+ Nonlinear solution status: time= 0.019
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            5.305964e+03    3.950699e-05    0.000000e+00 
+	   energy              5.979060e+01    5.714602e-06    5.979060e-01 
+	   displacement        8.795680e+00    1.255577e-05    8.794402e-04 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.019
+
+
+Data Record #1
+===========================================================================
+Step = 2
+Time = 0.019
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 2
+Time = 0.019
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 2
+Time = 0.019
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 2
+Time = 0.019
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 2
+Time = 0.019
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0212
+
+
+===== beginning time step 3 : 0.0402 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.0402
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            1.215467e+04    3.244700e-02    0.000000e+00 
+	   energy              1.369944e+02    1.175109e-02    1.369944e+00 
+	   displacement        2.016158e+01    2.016158e+01    2.016158e-03 
+ 2
+ Nonlinear solution status: time= 0.0402
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            1.215467e+04    3.607130e-04    0.000000e+00 
+	   energy              1.369944e+02    4.093248e-05    1.369944e+00 
+	   displacement        2.016158e+01    1.653696e-04    2.015510e-03 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.0402
+
+
+Data Record #1
+===========================================================================
+Step = 3
+Time = 0.0402
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 3
+Time = 0.0402
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 3
+Time = 0.0402
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 3
+Time = 0.0402
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 3
+Time = 0.0402
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.02696
+
+
+===== beginning time step 4 : 0.06716 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.06716
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            1.962885e+04    9.510400e-02    0.000000e+00 
+	   energy              2.212797e+02    9.338523e-03    2.212797e+00 
+	   displacement        3.255613e+01    3.255613e+01    3.255613e-03 
+ 2
+ Nonlinear solution status: time= 0.06716
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            1.962885e+04    1.721064e-03    0.000000e+00 
+	   energy              2.212797e+02    1.047697e-04    2.212797e+00 
+	   displacement        3.255613e+01    5.264710e-04    3.253227e-03 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.06716
+
+
+Data Record #1
+===========================================================================
+Step = 4
+Time = 0.06716
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 4
+Time = 0.06716
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 4
+Time = 0.06716
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 4
+Time = 0.06716
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 4
+Time = 0.06716
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.031568
+
+
+===== beginning time step 5 : 0.098728 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.098728
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            2.686483e+04    1.702908e-01    0.000000e+00 
+	   energy              3.029580e+02    2.035364e-02    3.029580e+00 
+	   displacement        4.458651e+01    4.458651e+01    4.458651e-03 
+ 2
+ Nonlinear solution status: time= 0.098728
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            2.686483e+04    1.945495e-03    0.000000e+00 
+	   energy              3.029580e+02    2.139606e-05    3.029580e+00 
+	   displacement        4.458651e+01    7.196055e-04    4.453087e-03 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.098728
+
+
+Data Record #1
+===========================================================================
+Step = 5
+Time = 0.098728
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 5
+Time = 0.098728
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 5
+Time = 0.098728
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 5
+Time = 0.098728
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 5
+Time = 0.098728
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0352544
+
+
+===== beginning time step 6 : 0.133982 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.133982
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            3.344619e+04    2.276880e-01    0.000000e+00 
+	   energy              3.772680e+02    1.409357e-02    3.772680e+00 
+	   displacement        5.551496e+01    5.551496e+01    5.551496e-03 
+ 2
+ Nonlinear solution status: time= 0.133982
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            3.344619e+04    2.743345e-03    0.000000e+00 
+	   energy              3.772680e+02    1.619817e-04    3.772680e+00 
+	   displacement        5.551496e+01    1.489997e-03    5.554802e-03 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.133982
+
+
+Data Record #1
+===========================================================================
+Step = 6
+Time = 0.1339824
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 6
+Time = 0.1339824
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 6
+Time = 0.1339824
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 6
+Time = 0.1339824
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 6
+Time = 0.1339824
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0382035
+
+
+===== beginning time step 7 : 0.172186 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.172186
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            3.918416e+04    2.660891e-01    0.000000e+00 
+	   energy              4.422137e+02    1.570849e-02    4.422137e+00 
+	   displacement        6.538218e+01    6.538218e+01    6.538218e-03 
+ 2
+ Nonlinear solution status: time= 0.172186
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            3.918416e+04    3.074915e-03    0.000000e+00 
+	   energy              4.422137e+02    8.081839e-05    4.422137e+00 
+	   displacement        6.538218e+01    1.312273e-03    6.544994e-03 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.172186
+
+
+Data Record #1
+===========================================================================
+Step = 7
+Time = 0.17218592
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 7
+Time = 0.17218592
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 7
+Time = 0.17218592
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 7
+Time = 0.17218592
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 7
+Time = 0.17218592
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0405628
+
+
+===== beginning time step 8 : 0.212749 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.212749
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            4.408609e+04    2.705733e-01    0.000000e+00 
+	   energy              4.976354e+02    2.420103e-02    4.976354e+00 
+	   displacement        7.384735e+01    7.384735e+01    7.384735e-03 
+ 2
+ Nonlinear solution status: time= 0.212749
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            4.408609e+04    2.396097e-03    0.000000e+00 
+	   energy              4.976354e+02    4.327242e-05    4.976354e+00 
+	   displacement        7.384735e+01    6.554655e-04    7.388582e-03 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.212749
+
+
+Data Record #1
+===========================================================================
+Step = 8
+Time = 0.212748736
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 8
+Time = 0.212748736
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 8
+Time = 0.212748736
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 8
+Time = 0.212748736
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 8
+Time = 0.212748736
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0424503
+
+
+===== beginning time step 9 : 0.255199 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.255199
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            4.819529e+04    2.768711e-01    0.000000e+00 
+	   energy              5.440411e+02    2.588076e-02    5.440411e+00 
+	   displacement        8.095233e+01    8.095233e+01    8.095233e-03 
+ 2
+ Nonlinear solution status: time= 0.255199
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            4.819529e+04    2.423459e-03    0.000000e+00 
+	   energy              5.440411e+02    5.837199e-05    5.440411e+00 
+	   displacement        8.095233e+01    5.343521e-04    8.094930e-03 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.255199
+
+
+Data Record #1
+===========================================================================
+Step = 9
+Time = 0.255198989
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 9
+Time = 0.255198989
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 9
+Time = 0.255198989
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 9
+Time = 0.255198989
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 9
+Time = 0.255198989
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0439602
+
+
+===== beginning time step 10 : 0.299159 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.299159
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            5.159322e+04    2.755221e-01    0.000000e+00 
+	   energy              5.824320e+02    2.960450e-02    5.824320e+00 
+	   displacement        8.678419e+01    8.678419e+01    8.678419e-03 
+ 2
+ Nonlinear solution status: time= 0.299159
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            5.159322e+04    2.183022e-03    0.000000e+00 
+	   energy              5.824320e+02    7.848730e-05    5.824320e+00 
+	   displacement        8.678419e+01    4.052052e-04    8.677134e-03 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.299159
+
+
+Data Record #1
+===========================================================================
+Step = 10
+Time = 0.299159191
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 10
+Time = 0.299159191
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 10
+Time = 0.299159191
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 10
+Time = 0.299159191
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 10
+Time = 0.299159191
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0451682
+
+
+===== beginning time step 11 : 0.344327 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.344327
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            5.436663e+04    2.677925e-01    0.000000e+00 
+	   energy              6.137370e+02    3.170066e-02    6.137370e+00 
+	   displacement        9.158474e+01    9.158474e+01    9.158474e-03 
+ 2
+ Nonlinear solution status: time= 0.344327
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            5.436663e+04    2.086023e-03    0.000000e+00 
+	   energy              6.137370e+02    7.267309e-05    6.137370e+00 
+	   displacement        9.158474e+01    5.253370e-04    9.154576e-03 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.344327
+
+
+Data Record #1
+===========================================================================
+Step = 11
+Time = 0.344327353
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 11
+Time = 0.344327353
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 11
+Time = 0.344327353
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 11
+Time = 0.344327353
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 11
+Time = 0.344327353
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0461345
+
+
+===== beginning time step 12 : 0.390462 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.390462
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            5.661374e+04    2.545662e-01    0.000000e+00 
+	   energy              6.390885e+02    3.243584e-02    6.390885e+00 
+	   displacement        9.544312e+01    9.544312e+01    9.544312e-03 
+ 2
+ Nonlinear solution status: time= 0.390462
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            5.661374e+04    1.726983e-03    0.000000e+00 
+	   energy              6.390885e+02    7.767801e-05    6.390885e+00 
+	   displacement        9.544312e+01    3.991992e-04    9.541651e-03 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.390462
+
+
+Data Record #1
+===========================================================================
+Step = 12
+Time = 0.390461882
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 12
+Time = 0.390461882
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 12
+Time = 0.390461882
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 12
+Time = 0.390461882
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 12
+Time = 0.390461882
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0469076
+
+
+===== beginning time step 13 : 0.43737 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.43737
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            5.843107e+04    2.385343e-01    0.000000e+00 
+	   energy              6.595468e+02    3.213049e-02    6.595468e+00 
+	   displacement        9.862468e+01    9.862468e+01    9.862468e-03 
+ 2
+ Nonlinear solution status: time= 0.43737
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            5.843107e+04    1.463527e-03    0.000000e+00 
+	   energy              6.595468e+02    7.635970e-05    6.595468e+00 
+	   displacement        9.862468e+01    4.027720e-04    9.859347e-03 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.43737
+
+
+Data Record #1
+===========================================================================
+Step = 13
+Time = 0.437369506
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 13
+Time = 0.437369506
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 13
+Time = 0.437369506
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 13
+Time = 0.437369506
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 13
+Time = 0.437369506
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0475261
+
+
+===== beginning time step 14 : 0.484896 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.484896
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            5.988855e+04    2.242657e-01    0.000000e+00 
+	   energy              6.759677e+02    3.305188e-02    6.759677e+00 
+	   displacement        1.011801e+02    1.011801e+02    1.011801e-02 
+ 2
+ Nonlinear solution status: time= 0.484896
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            5.988855e+04    1.265114e-03    0.000000e+00 
+	   energy              6.759677e+02    6.610420e-05    6.759677e+00 
+	   displacement        1.011801e+02    3.425685e-04    1.011520e-02 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.484896
+
+
+Data Record #1
+===========================================================================
+Step = 14
+Time = 0.484895605
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 14
+Time = 0.484895605
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 14
+Time = 0.484895605
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 14
+Time = 0.484895605
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 14
+Time = 0.484895605
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0480209
+
+
+===== beginning time step 15 : 0.532916 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.532916
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.105005e+04    2.083899e-01    0.000000e+00 
+	   energy              6.889644e+02    3.320557e-02    6.889644e+00 
+	   displacement        1.032233e+02    1.032233e+02    1.032233e-02 
+ 2
+ Nonlinear solution status: time= 0.532916
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.105005e+04    1.053887e-03    0.000000e+00 
+	   energy              6.889644e+02    6.264930e-05    6.889644e+00 
+	   displacement        1.032233e+02    2.967599e-04    1.032023e-02 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.532916
+
+
+Data Record #1
+===========================================================================
+Step = 15
+Time = 0.532916484
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 15
+Time = 0.532916484
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 15
+Time = 0.532916484
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 15
+Time = 0.532916484
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 15
+Time = 0.532916484
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0484167
+
+
+===== beginning time step 16 : 0.581333 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.581333
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.197074e+04    1.943435e-01    0.000000e+00 
+	   energy              6.992213e+02    3.339318e-02    6.992213e+00 
+	   displacement        1.048868e+02    1.048868e+02    1.048868e-02 
+ 2
+ Nonlinear solution status: time= 0.581333
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.197074e+04    9.496853e-04    0.000000e+00 
+	   energy              6.992213e+02    4.706794e-05    6.992213e+00 
+	   displacement        1.048868e+02    3.656136e-04    1.048518e-02 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.581333
+
+
+Data Record #1
+===========================================================================
+Step = 16
+Time = 0.581333187
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 16
+Time = 0.581333187
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 16
+Time = 0.581333187
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 16
+Time = 0.581333187
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 16
+Time = 0.581333187
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0487334
+
+
+===== beginning time step 17 : 0.630067 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.630067
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.269761e+04    1.806617e-01    0.000000e+00 
+	   energy              7.072665e+02    3.270033e-02    7.072665e+00 
+	   displacement        1.061904e+02    1.061904e+02    1.061904e-02 
+ 2
+ Nonlinear solution status: time= 0.630067
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.269761e+04    7.800313e-04    0.000000e+00 
+	   energy              7.072665e+02    4.725076e-05    7.072665e+00 
+	   displacement        1.061904e+02    2.594297e-04    1.061617e-02 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.630067
+
+
+Data Record #1
+===========================================================================
+Step = 17
+Time = 0.63006655
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 17
+Time = 0.63006655
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 17
+Time = 0.63006655
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 17
+Time = 0.63006655
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 17
+Time = 0.63006655
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0489867
+
+
+===== beginning time step 18 : 0.679053 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.679053
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.326980e+04    1.678974e-01    0.000000e+00 
+	   energy              7.135490e+02    3.210305e-02    7.135490e+00 
+	   displacement        1.072423e+02    1.072423e+02    1.072423e-02 
+ 2
+ Nonlinear solution status: time= 0.679053
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.326980e+04    6.838429e-04    0.000000e+00 
+	   energy              7.135490e+02    4.611161e-05    7.135490e+00 
+	   displacement        1.072423e+02    2.389035e-04    1.072170e-02 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.679053
+
+
+Data Record #1
+===========================================================================
+Step = 18
+Time = 0.67905324
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 18
+Time = 0.67905324
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 18
+Time = 0.67905324
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 18
+Time = 0.67905324
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 18
+Time = 0.67905324
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0491894
+
+
+===== beginning time step 19 : 0.728243 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.728243
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.371233e+04    1.561662e-01    0.000000e+00 
+	   energy              7.184081e+02    3.118268e-02    7.184081e+00 
+	   displacement        1.080787e+02    1.080787e+02    1.080787e-02 
+ 2
+ Nonlinear solution status: time= 0.728243
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.371233e+04    5.955515e-04    0.000000e+00 
+	   energy              7.184081e+02    4.417675e-05    7.184081e+00 
+	   displacement        1.080787e+02    1.984201e-04    1.080564e-02 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.728243
+
+
+Data Record #1
+===========================================================================
+Step = 19
+Time = 0.728242592
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 19
+Time = 0.728242592
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 19
+Time = 0.728242592
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 19
+Time = 0.728242592
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 19
+Time = 0.728242592
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0493515
+
+
+===== beginning time step 20 : 0.777594 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.777594
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.404900e+04    1.453632e-01    0.000000e+00 
+	   energy              7.220709e+02    2.995365e-02    7.220709e+00 
+	   displacement        1.087457e+02    1.087457e+02    1.087457e-02 
+ 2
+ Nonlinear solution status: time= 0.777594
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.404900e+04    5.269233e-04    0.000000e+00 
+	   energy              7.220709e+02    3.986517e-05    7.220709e+00 
+	   displacement        1.087457e+02    1.830805e-04    1.087240e-02 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.777594
+
+
+Data Record #1
+===========================================================================
+Step = 20
+Time = 0.777594073
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 20
+Time = 0.777594073
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 20
+Time = 0.777594073
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 20
+Time = 0.777594073
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 20
+Time = 0.777594073
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0494812
+
+
+===== beginning time step 21 : 0.827075 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.827075
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.430899e+04    1.352232e-01    0.000000e+00 
+	   energy              7.248321e+02    2.959540e-02    7.248321e+00 
+	   displacement        1.092736e+02    1.092736e+02    1.092736e-02 
+ 2
+ Nonlinear solution status: time= 0.827075
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.430899e+04    4.806657e-04    0.000000e+00 
+	   energy              7.248321e+02    3.456986e-05    7.248321e+00 
+	   displacement        1.092736e+02    1.869787e-04    1.092513e-02 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.827075
+
+
+Data Record #1
+===========================================================================
+Step = 21
+Time = 0.827075259
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 21
+Time = 0.827075259
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 21
+Time = 0.827075259
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 21
+Time = 0.827075259
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 21
+Time = 0.827075259
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0495849
+
+
+===== beginning time step 22 : 0.87666 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.87666
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.450615e+04    1.251987e-01    0.000000e+00 
+	   energy              7.268272e+02    2.786927e-02    7.268272e+00 
+	   displacement        1.096881e+02    1.096881e+02    1.096881e-02 
+ 2
+ Nonlinear solution status: time= 0.87666
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.450615e+04    4.363842e-04    0.000000e+00 
+	   energy              7.268272e+02    3.449767e-05    7.268272e+00 
+	   displacement        1.096881e+02    1.658267e-04    1.096639e-02 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.87666
+
+
+Data Record #1
+===========================================================================
+Step = 22
+Time = 0.876660207
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 22
+Time = 0.876660207
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 22
+Time = 0.876660207
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 22
+Time = 0.876660207
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 22
+Time = 0.876660207
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.049668
+
+
+===== beginning time step 23 : 0.926328 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.926328
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.465047e+04    1.162986e-01    0.000000e+00 
+	   energy              7.282476e+02    2.691407e-02    7.282476e+00 
+	   displacement        1.100033e+02    1.100033e+02    1.100033e-02 
+ 2
+ Nonlinear solution status: time= 0.926328
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.465047e+04    4.150033e-04    0.000000e+00 
+	   energy              7.282476e+02    2.652325e-05    7.282476e+00 
+	   displacement        1.100033e+02    1.765731e-04    1.099813e-02 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.926328
+
+
+Data Record #1
+===========================================================================
+Step = 23
+Time = 0.926328166
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 23
+Time = 0.926328166
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 23
+Time = 0.926328166
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 23
+Time = 0.926328166
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 23
+Time = 0.926328166
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0497344
+
+
+===== beginning time step 24 : 0.976063 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.976063
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.475538e+04    1.126522e-01    0.000000e+00 
+	   energy              7.292728e+02    2.734878e-02    7.292728e+00 
+	   displacement        1.102328e+02    1.102328e+02    1.102328e-02 
+ 2
+ Nonlinear solution status: time= 0.976063
+	stiffness updates             = 1
+	right hand side evaluations   = 3
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            6.475538e+04    8.841584e-03    0.000000e+00 
+	   energy              7.292728e+02    2.370581e-04    7.292728e+00 
+	   displacement        1.102328e+02    9.158997e-04    1.101872e-02 
+
+convergence summary
+    number of iterations   : 2
+    number of reformations : 1
+
+------- converged at time : 0.976063
+
+
+Data Record #1
+===========================================================================
+Step = 24
+Time = 0.976062532
+Data = Rx
+File = reaction_x.txt
+
+Data Record #2
+===========================================================================
+Step = 24
+Time = 0.976062532
+Data = Ry
+File = reaction_y.txt
+
+Data Record #3
+===========================================================================
+Step = 24
+Time = 0.976062532
+Data = Rz
+File = reaction_z.txt
+
+Data Record #4
+===========================================================================
+Step = 24
+Time = 0.976062532
+Data = x;y;z
+File = node_positions.txt
+
+Data Record #5
+===========================================================================
+Step = 24
+Time = 0.976062532
+Data = ux;uy;uz
+File = displacement.txt
+
+AUTO STEPPER: increasing time step, dt = 0.0497875
+
+MUST POINT CONTROLLER: adjusting time step. dt = 0.0239375
+
+
+===== beginning time step 25 : 1 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 1
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            1.498547e+04    3.250725e+00    0.000000e+00 
+	   energy              1.687156e+02    8.868829e-02    1.687156e+00 
+	   displacement        2.569308e+01    2.569308e+01    2.569308e-03 
+ 2
+
+ *************************************************************************
+ *                                ERROR                                  *
+ * 16 negative jacobians detected.                                       *
+ *************************************************************************
+
+
+------- failed to converge at time : 1
+
+Retrying time step. Retry attempt 1 of max 15
+
+
+AUTO STEPPER: retry step, dt = 0.0224414
+
+
+===== beginning time step 25 : 0.998504 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.998504
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            1.317084e+04    2.990570e+00    0.000000e+00 
+	   energy              1.482849e+02    8.131564e-02    1.482849e+00 
+	   displacement        2.258958e+01    2.258958e+01    2.258958e-03 
+ 2
+
+ *************************************************************************
+ *                                ERROR                                  *
+ * 16 negative jacobians detected.                                       *
+ *************************************************************************
+
+
+------- failed to converge at time : 0.998504
+
+Retrying time step. Retry attempt 2 of max 15
+
+
+AUTO STEPPER: retry step, dt = 0.0209453
+
+
+===== beginning time step 25 : 0.997008 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.997008
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            1.147328e+04    2.746250e+00    0.000000e+00 
+	   energy              1.291724e+02    7.443739e-02    1.291724e+00 
+	   displacement        1.968592e+01    1.968592e+01    1.968592e-03 
+ 2
+
+ *************************************************************************
+ *                                ERROR                                  *
+ * 15 negative jacobians detected.                                       *
+ *************************************************************************
+
+
+------- failed to converge at time : 0.997008
+
+Retrying time step. Retry attempt 3 of max 15
+
+
+AUTO STEPPER: retry step, dt = 0.0194492
+
+
+===== beginning time step 25 : 0.995512 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.995512
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            9.892801e+03    2.517078e+00    0.000000e+00 
+	   energy              1.113779e+02    6.803185e-02    1.113779e+00 
+	   displacement        1.698211e+01    1.698211e+01    1.698211e-03 
+ 2
+
+ *************************************************************************
+ *                                ERROR                                  *
+ * 15 negative jacobians detected.                                       *
+ *************************************************************************
+
+
+------- failed to converge at time : 0.995512
+
+Retrying time step. Retry attempt 4 of max 15
+
+
+AUTO STEPPER: retry step, dt = 0.0179531
+
+
+===== beginning time step 25 : 0.994016 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.994016
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            8.429389e+03    2.302394e+00    0.000000e+00 
+	   energy              9.490163e+01    6.207829e-02    9.490163e-01 
+	   displacement        1.447814e+01    1.447814e+01    1.447814e-03 
+ 2
+
+ *************************************************************************
+ *                                ERROR                                  *
+ * 14 negative jacobians detected.                                       *
+ *************************************************************************
+
+
+------- failed to converge at time : 0.994016
+
+Retrying time step. Retry attempt 5 of max 15
+
+
+AUTO STEPPER: retry step, dt = 0.016457
+
+
+===== beginning time step 25 : 0.99252 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.99252
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            7.083048e+03    2.101565e+00    0.000000e+00 
+	   energy              7.974343e+01    5.655414e-02    7.974343e-01 
+	   displacement        1.217401e+01    1.217401e+01    1.217401e-03 
+ 2
+
+ *************************************************************************
+ *                                ERROR                                  *
+ * 14 negative jacobians detected.                                       *
+ *************************************************************************
+
+
+------- failed to converge at time : 0.99252
+
+Retrying time step. Retry attempt 6 of max 15
+
+
+AUTO STEPPER: retry step, dt = 0.0149609
+
+
+===== beginning time step 25 : 0.991023 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.991023
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            5.853779e+03    1.913981e+00    0.000000e+00 
+	   energy              6.590334e+01    5.143820e-02    6.590334e-01 
+	   displacement        1.006972e+01    1.006972e+01    1.006972e-03 
+ 2
+
+ *************************************************************************
+ *                                ERROR                                  *
+ * 13 negative jacobians detected.                                       *
+ *************************************************************************
+
+
+------- failed to converge at time : 0.991023
+
+Retrying time step. Retry attempt 7 of max 15
+
+
+AUTO STEPPER: retry step, dt = 0.0134648
+
+
+===== beginning time step 25 : 0.989527 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.989527
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            4.741581e+03    1.739052e+00    0.000000e+00 
+	   energy              5.338136e+01    4.670992e-02    5.338136e-01 
+	   displacement        8.165280e+00    8.165280e+00    8.165280e-04 
+ 2
+
+ *************************************************************************
+ *                                ERROR                                  *
+ * 13 negative jacobians detected.                                       *
+ *************************************************************************
+
+
+------- failed to converge at time : 0.989527
+
+Retrying time step. Retry attempt 8 of max 15
+
+
+AUTO STEPPER: retry step, dt = 0.0119687
+
+
+===== beginning time step 25 : 0.988031 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.988031
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            3.746454e+03    1.576205e+00    0.000000e+00 
+	   energy              4.217749e+01    4.234863e-02    4.217749e-01 
+	   displacement        6.460680e+00    6.460680e+00    6.460680e-04 
+ 2
+
+ *************************************************************************
+ *                                ERROR                                  *
+ * 13 negative jacobians detected.                                       *
+ *************************************************************************
+
+
+------- failed to converge at time : 0.988031
+
+Retrying time step. Retry attempt 9 of max 15
+
+
+AUTO STEPPER: retry step, dt = 0.0104726
+
+
+===== beginning time step 25 : 0.986535 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.986535
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            2.868399e+03    1.424886e+00    0.000000e+00 
+	   energy              3.229173e+01    3.833354e-02    3.229173e-01 
+	   displacement        4.955922e+00    4.955922e+00    4.955922e-04 
+ 2
+
+ *************************************************************************
+ *                                ERROR                                  *
+ * 13 negative jacobians detected.                                       *
+ *************************************************************************
+
+
+------- failed to converge at time : 0.986535
+
+Retrying time step. Retry attempt 10 of max 15
+
+
+AUTO STEPPER: retry step, dt = 0.00897655
+
+
+===== beginning time step 25 : 0.985039 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.985039
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            2.107415e+03    1.284555e+00    0.000000e+00 
+	   energy              2.372408e+01    3.464451e-02    2.372408e-01 
+	   displacement        3.651006e+00    3.651006e+00    3.651006e-04 
+ 2
+
+ *************************************************************************
+ *                                ERROR                                  *
+ * 11 negative jacobians detected.                                       *
+ *************************************************************************
+
+
+------- failed to converge at time : 0.985039
+
+Retrying time step. Retry attempt 11 of max 15
+
+
+AUTO STEPPER: retry step, dt = 0.00748046
+
+
+===== beginning time step 25 : 0.983543 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.983543
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            1.463502e+03    1.154686e+00    0.000000e+00 
+	   energy              1.647454e+01    3.126191e-02    1.647454e-01 
+	   displacement        2.545934e+00    2.545934e+00    2.545934e-04 
+ 2
+
+ *************************************************************************
+ *                                ERROR                                  *
+ * 10 negative jacobians detected.                                       *
+ *************************************************************************
+
+
+------- failed to converge at time : 0.983543
+
+Retrying time step. Retry attempt 12 of max 15
+
+
+AUTO STEPPER: retry step, dt = 0.00598437
+
+
+===== beginning time step 25 : 0.982047 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.982047
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            9.366610e+02    1.034780e+00    0.000000e+00 
+	   energy              1.054311e+01    2.816592e-02    1.054311e-01 
+	   displacement        1.640704e+00    1.640704e+00    1.640704e-04 
+ 2
+
+ *************************************************************************
+ *                                ERROR                                  *
+ * 10 negative jacobians detected.                                       *
+ *************************************************************************
+
+
+------- failed to converge at time : 0.982047
+
+Retrying time step. Retry attempt 13 of max 15
+
+
+AUTO STEPPER: retry step, dt = 0.00448828
+
+
+===== beginning time step 25 : 0.980551 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.980551
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            5.268910e+02    9.243263e-01    0.000000e+00 
+	   energy              5.929799e+00    2.533716e-02    5.929799e-02 
+	   displacement        9.353166e-01    9.353166e-01    9.353166e-05 
+ 2
+
+ *************************************************************************
+ *                                ERROR                                  *
+ * 10 negative jacobians detected.                                       *
+ *************************************************************************
+
+
+------- failed to converge at time : 0.980551
+
+Retrying time step. Retry attempt 14 of max 15
+
+
+AUTO STEPPER: retry step, dt = 0.00299218
+
+
+===== beginning time step 25 : 0.979055 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.979055
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            2.341923e+02    8.228393e-01    0.000000e+00 
+	   energy              2.634595e+00    2.275671e-02    2.634595e-02 
+	   displacement        4.297720e-01    4.297720e-01    4.297720e-05 
+ 2
+
+ *************************************************************************
+ *                                ERROR                                  *
+ * 9 negative jacobians detected.                                        *
+ *************************************************************************
+
+
+------- failed to converge at time : 0.979055
+
+Retrying time step. Retry attempt 15 of max 15
+
+
+AUTO STEPPER: retry step, dt = 0.00149609
+
+
+===== beginning time step 25 : 0.977559 =====
+
+
+Reforming stiffness matrix: reformation #1
+
+ 1
+ Nonlinear solution status: time= 0.977559
+	stiffness updates             = 0
+	right hand side evaluations   = 2
+	stiffness matrix reformations = 1
+	step from line search         = 1.000000
+	convergence norms :     INITIAL         CURRENT         REQUIRED
+	   residual            5.856489e+01    7.298528e-01    0.000000e+00 
+	   energy              6.575016e-01    2.040524e-02    6.575016e-03 
+	   displacement        1.240700e-01    1.240700e-01    1.240700e-05 
+ 2
+
+ *************************************************************************
+ *                                ERROR                                  *
+ * 9 negative jacobians detected.                                        *
+ *************************************************************************
+
+
+------- failed to converge at time : 0.977559
+
+Max. nr of retries reached.
+
+
+
+ N O N L I N E A R   I T E R A T I O N   I N F O R M A T I O N
+
+	Number of time steps completed .................... : 24
+
+	Total number of equilibrium iterations ............ : 49
+
+	Average number of equilibrium iterations .......... : 2.04167
+
+	Total number of right hand evaluations ............ : 74
+
+	Total number of stiffness reformations ............ : 25
+
+
+ L I N E A R   S O L V E R   S T A T S
+
+	Total calls to linear solver ........ : 80
+
+	Avg iterations per solve ............ : 1
+
+	Time in linear solver: 0:00:49
+
+ Peak memory  : 298.1 MB
+
+ Elapsed time : 0:01:02
+
+ T I M I N G   I N F O R M A T I O N
+
+	Input time ...................... : 0:00:01 (0.524841 sec)
+
+	Initialization time ............. : 0:00:00 (0.0964176 sec)
+
+	Solve time ...................... : 0:01:02 (62.1461 sec)
+
+	   IO-time (plot, dmp, data) .... : 0:00:02 (1.85302 sec)
+
+	   reforming stiffness .......... : 0:00:00 (0.195709 sec)
+
+	   evaluating stiffness ......... : 0:00:04 (3.91159 sec)
+
+	   evaluating residual .......... : 0:00:02 (1.92118 sec)
+
+	   model update ................. : 0:00:02 (1.82977 sec)
+
+	   QN updates ................... : 0:00:00 (0.0660005 sec)
+
+	   time in linear solver ........ : 0:00:49 (49.2572 sec)
+
+	Total elapsed time .............. : 0:01:03 (62.8999 sec)
+
+
+ E R R O R   T E R M I N A T I O N
+

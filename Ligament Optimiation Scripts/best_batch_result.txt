@@ -1,0 +1,15 @@
+Best c4_base: 52.22
+Batch score: 62.726354102719796
+Mean percent error: 62.726354102719796
+Median percent error: 52.27012948052357
+Valid cases: 8 / 8
+
+Per-case results:
+35_027L: status=ok_no_negjac_seen, model_stiffness=45.18999879683958, true_stiffness=45.18, percent_error=0.022131024434666375, score=0.022131024434666375
+32_146L: status=ok_no_negjac_seen, model_stiffness=18.878874037790485, true_stiffness=44.19, percent_error=57.2779496768715, score=57.2779496768715
+34_030L: status=ok_no_negjac_seen, model_stiffness=44.44927801271353, true_stiffness=60.3, percent_error=26.286437789861477, score=26.286437789861477
+34_143R: status=ok_no_negjac_seen, model_stiffness=39.48922984116551, true_stiffness=86.45, percent_error=54.32130729766859, score=54.32130729766859
+32_107R: status=ok_no_negjac_seen, model_stiffness=50.51282974716978, true_stiffness=101.47, percent_error=50.218951663378554, score=50.218951663378554
+34_085R: status=ok_no_negjac_seen, model_stiffness=53.28574468114764, true_stiffness=83.56, percent_error=36.230559261431736, score=36.230559261431736
+34_051L: status=ok_no_negjac_seen, model_stiffness=14.752437969572522, true_stiffness=38.47, percent_error=61.65209781759157, score=61.65209781759157
+33_065R: status=ok_no_negjac_seen, model_stiffness=38.68567129058873, true_stiffness=12.25, percent_error=215.80139829052024, score=215.80139829052024

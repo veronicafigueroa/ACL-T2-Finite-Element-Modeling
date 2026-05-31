@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<febio_spec version="4.0">
+
+<MeshDomains>
+  <SolidDomain name="ACL" mat="ACL"/>
+</MeshDomains>
+</febio_spec>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<febio_spec version="4.0">
+<Material>
+<material id="1" name="ACL" type="trans iso Mooney-Rivlin">
+      <!-- <c1>1.022</c1>
+      <c2>0.977</c2>
+      <c3>0.019039110894104472</c3>
+      <c4 type="map">c4</c4>
+      <c5>0.0</c5>
+      <k>146.41</k>
+      <lam_max>1.046</lam_max>
+      <fiber type="vector">0.01635304987534324,0.7226295986638959,0.6910419964767927</fiber> -->
+
+      
+      <c1>1.95</c1>
+      <c2>0</c2>
+      <c3>0.0139</c3>
+      <!-- <c4>65</c4> -->
+      <c4 type="map">c4</c4>
+      <!-- <c5>535.039</c5> -->
+       <c5>0</c5>
+      <k>146.41</k>
+      <lam_max>1.046</lam_max>
+      <!-- <fiber type="vector">1,0,0</fiber> -->
+      <fiber type="vector">0.33742867572688967, 0.5606626017482028, 0.7561741438307275</fiber>
+    <!-- from unit vector, above!-->
+    </material>
+</Material>
+</febio_spec>
